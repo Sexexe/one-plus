@@ -6,34 +6,18 @@
 <meta name="theme-color" content="#000000">
 <title>TV BOX — 5000 каналов</title>
 <style>
-@font-face{font-family:'SF Pro Text';font-style:normal;font-weight:400;font-display:swap;
-  src:local('SF Pro Text Regular'),local('SFProText-Regular'),local('.SFNSText-Regular'),local('SF Pro Text'),
-      url('https://cdn.jsdelivr.net/gh/sahibjotsaggu/San-Francisco-Pro-Fonts@master/SF-Pro-Text-Regular.otf') format('opentype');}
-@font-face{font-family:'SF Pro Text';font-style:normal;font-weight:500;font-display:swap;
-  src:local('SF Pro Text Medium'),local('SFProText-Medium'),local('.SFNSText-Medium'),
-      url('https://cdn.jsdelivr.net/gh/sahibjotsaggu/San-Francisco-Pro-Fonts@master/SF-Pro-Text-Medium.otf') format('opentype');}
-@font-face{font-family:'SF Pro Text';font-style:normal;font-weight:600;font-display:swap;
-  src:local('SF Pro Text Semibold'),local('SFProText-Semibold'),local('.SFNSText-Semibold'),
-      url('https://cdn.jsdelivr.net/gh/sahibjotsaggu/San-Francisco-Pro-Fonts@master/SF-Pro-Text-Semibold.otf') format('opentype');}
-@font-face{font-family:'SF Pro Display';font-style:normal;font-weight:500;font-display:swap;
-  src:local('SF Pro Display Medium'),local('SFProDisplay-Medium'),local('.SFNSDisplay-Medium'),
-      url('https://cdn.jsdelivr.net/gh/sahibjotsaggu/San-Francisco-Pro-Fonts@master/SF-Pro-Display-Medium.otf') format('opentype');}
-@font-face{font-family:'SF Pro Display';font-style:normal;font-weight:600;font-display:swap;
-  src:local('SF Pro Display Semibold'),local('SFProDisplay-Semibold'),local('.SFNSDisplay-Semibold'),
-      url('https://cdn.jsdelivr.net/gh/sahibjotsaggu/San-Francisco-Pro-Fonts@master/SF-Pro-Display-Semibold.otf') format('opentype');}
-
 :root{
   color-scheme:dark;
-  --font-ui:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro','Helvetica Neue','Segoe UI',system-ui,Roboto,sans-serif;
-  --font-display:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI',system-ui,sans-serif;
+  --font-ui:-apple-system,BlinkMacSystemFont,'SF Pro','Helvetica Neue','Segoe UI',system-ui,Roboto,sans-serif;
+  --font-display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue','Segoe UI',system-ui,sans-serif;
   --w-reg:400;--w-med:500;--w-sem:600;
-  --bg:#000;--card:#1C1C1E;--card2:#2C2C2E;--card3:#3A3A3C;--card4:#48484A;
+  --bg:#000;--card:#000;--card2:#000;--card3:#000;--card4:#000;
   --sep:rgba(84,84,88,.65);--hair:rgba(255,255,255,.07);
   --label:#FFFFFF;--label2:rgba(235,235,245,.6);--label3:rgba(235,235,245,.3);--label4:rgba(235,235,245,.16);
   --fill:rgba(120,120,128,.24);--fill2:rgba(120,120,128,.36);--fill3:rgba(120,120,128,.14);
   --blue:#0077FF;--blue-soft:rgba(0,119,255,.16);
   --ease:cubic-bezier(.2,.8,.2,1);
-  --glass:rgba(18,18,20,.72);
+  --glass:rgba(0,0,0,.78);
   --r-panel:18px;--r-group:12px;--r-btn:11px;
   --fav:36px;
 }
@@ -109,7 +93,6 @@ button:disabled{opacity:.32;cursor:not-allowed}
 .layout{position:relative;z-index:1;flex:1;min-height:0;width:100%;max-width:1560px;margin:0 auto;
   padding:14px 22px 12px;display:flex;gap:14px;overflow:hidden;}
 .panel{background:var(--card);border:.5px solid var(--hair);border-radius:var(--r-panel);box-shadow:inset 0 .5px 0 rgba(255,255,255,.05)}
-
 .main-col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px;overflow:hidden}
 
 .player{position:relative;flex:1 1 auto;min-height:0;max-width:100%;aspect-ratio:auto;
@@ -134,7 +117,7 @@ button:disabled{opacity:.32;cursor:not-allowed}
 .controls.hide{opacity:0;pointer-events:none}
 
 .ctrl-btn{position:relative;width:36px;height:36px;border-radius:50%;flex:none;
-  background:linear-gradient(180deg,#2C2C2E,#232325);
+  background:#000;
   border:.5px solid rgba(255,255,255,.16);
   box-shadow:inset 0 .5px 0 rgba(255,255,255,.10),0 4px 12px rgba(0,0,0,.45);
   display:grid;place-items:center;cursor:pointer;color:var(--label);
@@ -197,7 +180,7 @@ button:disabled{opacity:.32;cursor:not-allowed}
 .sidebar{width:190px;flex-shrink:0;min-width:0;
   position:static;display:flex;flex-direction:column;padding:12px 8px 10px 10px;
   min-height:0;overflow:hidden}
-.ch-list{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-right:5px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(120,120,128,.7) transparent}
+.ch-list{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-right:5px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(120,120,128,.7) transparent;-webkit-overflow-scrolling:touch}
 .ch-list::-webkit-scrollbar{width:8px;display:block}
 .ch-list::-webkit-scrollbar-track{background:transparent}
 .ch-list::-webkit-scrollbar-thumb{background:rgba(120,120,128,.55);border-radius:8px;border:2px solid transparent;background-clip:padding-box}
@@ -208,7 +191,7 @@ button:disabled{opacity:.32;cursor:not-allowed}
 .ch-item.first::before{display:none}
 .ch-item:hover{background:var(--fill3)}
 .ch-item.active{background:var(--blue-soft)}
-.ch-thumb{position:relative;width:26px;height:26px;border-radius:7px;background:var(--card3);display:grid;place-items:center;overflow:hidden}
+.ch-thumb{position:relative;width:26px;height:26px;border-radius:7px;background:var(--card3);border:.5px solid var(--hair);display:grid;place-items:center;overflow:hidden}
 .ch-thumb i{font-style:normal;font-size:11px;font-weight:var(--w-med);color:var(--label3)}
 .ch-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:2px;background:var(--card3)}
 .ch-text{min-width:0;display:flex;flex-direction:column;gap:1px}
@@ -258,10 +241,10 @@ button:disabled{opacity:.32;cursor:not-allowed}
 .sheet-search:focus-within{background:var(--fill2)}
 .sheet-search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--label);font-size:14px;font-weight:var(--w-reg)}
 .sheet-search input::placeholder{color:var(--label3)}
-.modal-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 16px 18px}
+.modal-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 16px 18px;-webkit-overflow-scrolling:touch}
 .info-modal .modal-body{padding:14px 18px 20px;display:flex;flex-direction:column}
 .ios-header{font-size:11.5px;font-weight:var(--w-med);letter-spacing:.06em;text-transform:uppercase;color:var(--label3);padding:16px 4px 7px}
-.ios-group{background:var(--card2);border-radius:var(--r-group);overflow:hidden}
+.ios-group{background:var(--card2);border:.5px solid var(--hair);border-radius:var(--r-group);overflow:hidden}
 .ios-row{position:relative;width:100%;display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 14px;border:0;background:transparent;cursor:pointer;text-align:left;color:var(--label);touch-action:manipulation}
 .ios-row+.ios-row::before{content:'';position:absolute;left:14px;right:0;top:0;height:.5px;background:var(--sep)}
 .ios-row:hover:not(:disabled){background:var(--fill3)}
@@ -279,7 +262,7 @@ button:disabled{opacity:.32;cursor:not-allowed}
 .info-head{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
 #infoFav{width:40px;height:40px;border-radius:11px;flex:none}
 #infoFav svg{width:21px;height:21px}
-.channel-logo{width:56px;height:56px;border-radius:13px;background:var(--card2);object-fit:contain;padding:5px;flex:none}
+.channel-logo{width:56px;height:56px;border-radius:13px;background:var(--card2);border:.5px solid var(--hair);object-fit:contain;padding:5px;flex:none}
 .info-titles{flex:1;min-width:200px}
 .info-titles h1{font-family:var(--font-display);font-size:22px;font-weight:var(--w-med);letter-spacing:-.02em;line-height:1.25}
 .info-tags{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
@@ -295,14 +278,14 @@ button.tag.ctry:hover{background:var(--blue-soft);color:var(--blue)}
 .program-head h3{font-size:12px;font-weight:var(--w-med);letter-spacing:.06em;text-transform:uppercase;color:var(--label3)}
 .program-note{margin-left:auto;font-size:11px;color:var(--label3)}
 .program-cards{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:10px}
-.prog-card{background:var(--card2);border-radius:13px;padding:12px 14px;min-width:0}
-.prog-card.now{background:var(--blue-soft)}
+.prog-card{background:var(--card2);border:.5px solid var(--hair);border-radius:13px;padding:12px 14px;min-width:0}
+.prog-card.now{background:var(--blue-soft);border-color:rgba(0,119,255,.25)}
 .prog-card em{display:block;font-style:normal;font-size:9.5px;font-weight:var(--w-med);letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
 .prog-card.next em{color:var(--label3)}
 .prog-card strong{display:block;font-size:13px;font-weight:var(--w-med);line-height:1.4}
 .prog-card span{display:block;font-size:11px;color:var(--label3);margin-top:5px;line-height:1.5}
 .timeline{display:flex;gap:3px;height:28px;margin-top:12px}
-.tl-seg{position:relative;border:0;border-radius:7px;background:var(--card2);cursor:pointer;overflow:hidden;min-width:8px;padding:0}
+.tl-seg{position:relative;border:.5px solid var(--hair);border-radius:7px;background:var(--card2);cursor:pointer;overflow:hidden;min-width:8px;padding:0}
 .tl-seg.cur{background:var(--blue-soft)}
 .tl-seg i{position:absolute;inset:0;width:0;background:rgba(0,119,255,.35)}
 .tl-seg b{position:relative;z-index:1;display:block;padding:0 7px;font-size:9px;font-weight:var(--w-reg);line-height:28px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--label2)}
@@ -314,7 +297,7 @@ button.tag.ctry:hover{background:var(--blue-soft);color:var(--blue)}
 .retry-btn{margin-left:auto;display:inline-flex;align-items:center;gap:7px;background:var(--fill);border:0;border-radius:9px;padding:7px 12px;font-size:12.5px;font-weight:var(--w-med);cursor:pointer}
 .retry-btn:hover{background:var(--fill2)}
 
-.share-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 18px 18px;display:flex;flex-direction:column;gap:14px}
+.share-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 18px 18px;display:flex;flex-direction:column;gap:14px;-webkit-overflow-scrolling:touch}
 .link-row{display:flex;gap:8px;align-items:center}
 .link-input{flex:1;min-width:0;background:var(--fill);border:0;border-radius:10px;padding:11px 12px;font-size:12px;font-weight:var(--w-reg);color:var(--label2);outline:none}
 .link-input:focus{background:var(--fill2);color:var(--label)}
@@ -324,21 +307,18 @@ button.tag.ctry:hover{background:var(--blue-soft);color:var(--blue)}
 .s-badge{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;color:#fff;font-weight:var(--w-sem);transition:transform .06s var(--ease),filter .12s;box-shadow:0 6px 18px rgba(0,0,0,.4)}
 .share-item:hover .s-badge{filter:brightness(1.12)}
 .share-item:active .s-badge{transform:scale(.94)}
-.s-badge.native{background:var(--blue)}
-.s-badge.tg{background:#000;color:#fff;box-shadow:inset 0 0 0 .5px var(--label4)}
 .s-badge.vk{background:var(--blue)}
-.s-badge.wa{background:#000;color:#fff;box-shadow:inset 0 0 0 .5px var(--label4)}
-.s-badge.x{background:#000;color:#fff;box-shadow:inset 0 0 0 .5px var(--label4)}
-.share-actions{background:var(--card2);border-radius:var(--r-group);overflow:hidden;flex:none}
+.s-badge.ok{background:#FF7700;color:#fff}
+.share-actions{background:var(--card2);border:.5px solid var(--hair);border-radius:var(--r-group);overflow:hidden;flex:none}
 .share-actions .ios-row b{font-size:15px;color:var(--blue);font-weight:var(--w-reg)}
 .share-actions .ios-row .tail{color:var(--blue)}
 .share-note{font-size:11.5px;color:var(--label3);line-height:1.6;flex:none}
-.sheet-cancel{display:none;width:100%;background:var(--card2);border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:var(--w-sem);color:var(--blue);cursor:pointer;margin-top:2px;flex:none}
+.sheet-cancel{display:none;width:100%;background:var(--card2);border:.5px solid var(--hair);border-radius:14px;padding:15px;font-size:16px;font-weight:var(--w-sem);color:var(--blue);cursor:pointer;margin-top:2px;flex:none}
 
 .status{display:none}
 footer{display:none}
 .toasts{position:absolute;right:18px;bottom:18px;z-index:300;display:flex;flex-direction:column;gap:8px;max-width:min(380px,calc(100% - 36px))}
-.toast{display:flex;align-items:center;gap:10px;background:rgba(28,28,30,.86);backdrop-filter:blur(24px) saturate(180%);border:.5px solid var(--hair);border-radius:15px;padding:12px 14px;font-size:13px;font-weight:var(--w-reg);line-height:1.45;box-shadow:0 14px 40px rgba(0,0,0,.6);animation:tin .24s var(--ease)}
+.toast{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.88);backdrop-filter:blur(24px) saturate(180%);border:.5px solid var(--hair);border-radius:15px;padding:12px 14px;font-size:13px;font-weight:var(--w-reg);line-height:1.45;box-shadow:0 14px 40px rgba(0,0,0,.6);animation:tin .24s var(--ease)}
 .toast span.msg{flex:1;min-width:0}
 .t-dot{width:8px;height:8px;border-radius:50%;background:var(--blue);flex:none}
 .toast.warn .t-dot{background:var(--label)}
@@ -349,19 +329,15 @@ footer{display:none}
 
 @media(max-width:1180px){.sidebar{width:180px}.program-cards{grid-template-columns:1fr 1fr}}
 
-/* ===== МОБИЛЬНАЯ РАСКЛАДКА ===== */
 @media(max-width:940px){
   .layout{flex-direction:column;padding:12px 12px 12px}
   .main-col{flex:none}
   .sidebar{width:100%;flex:1;min-height:0;height:auto;padding:14px 12px 12px 14px}
-
   .player{flex:0 0 auto;aspect-ratio:16/9;height:auto;min-height:0}
-
   .controls{display:none}
   .transport{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;
     padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
-  .transport .ctrl-btn{width:45px;height:45px;
-    background:linear-gradient(180deg,#232325,#1B1B1D);
+  .transport .ctrl-btn{width:45px;height:45px;background:#000;
     border-color:rgba(255,255,255,.10);color:var(--label2);
     box-shadow:inset 0 .5px 0 rgba(255,255,255,.06),0 3px 10px rgba(0,0,0,.4)}
   .transport .ctrl-btn svg{width:22px;height:22px}
@@ -371,7 +347,6 @@ footer{display:none}
   .transport .ctrl-btn.recording{background:var(--blue-soft);color:var(--blue);border-color:rgba(0,119,255,.5)}
   .transport .vol-range{flex:1;min-width:60px;max-width:220px;width:auto}
   .transport .vol-range::-webkit-slider-thumb{width:16px;height:16px;border-width:4px}
-
   .top-in{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;
     gap:8px 10px;align-items:center;height:auto;padding:10px 14px 12px}
   .brand{display:flex;grid-column:1;grid-row:1;justify-self:start}
@@ -391,7 +366,6 @@ footer{display:none}
   #infoFav{width:36px;height:36px}
   #infoFav svg{width:19px;height:19px}
   .program-cards{grid-template-columns:1fr}
-
   .nowbar{flex-wrap:nowrap;gap:9px;padding:8px 10px}
   .now-titles b{font-size:14px}
   .now-actions{width:auto;justify-content:flex-end;gap:5px}
@@ -399,7 +373,6 @@ footer{display:none}
   .now-actions .secondary-btn svg,.now-actions .primary-btn svg{width:10px;height:10px}
   #nowFav{width:var(--fav);height:var(--fav);border-radius:9px}
   #nowFav svg{width:18px;height:18px}
-
   .modal-backdrop{align-items:flex-end;justify-content:center;padding:0}
   .modal{width:100%;max-height:calc(100% - 24px);border-radius:16px 16px 0 0;animation:sheet .32s var(--ease)}
   @keyframes sheet{from{transform:translateY(48px);opacity:.5}}
@@ -411,7 +384,6 @@ footer{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
-/* ===== ПК 1000×600 ===== */
 @media(min-width:941px){
   html,body{overflow:hidden!important;height:100%!important}
   #shell{width:1000px!important;height:600px!important;min-width:1000px!important;min-height:600px!important;
@@ -425,11 +397,21 @@ footer{display:none}
   .ch-list{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important}
   .modal-backdrop,.toasts{position:absolute!important}
 }
+
+/* ===== ОК: страница скроллится, окно подстраивается ===== */
+html.ok-env,html.ok-env body{height:auto!important;min-height:100%!important;overflow:auto!important;overscroll-behavior:auto!important}
+.ok-env #shell{width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:100dvh!important;max-height:none!important;transform:none!important;margin-top:0!important}
+.ok-env .layout{height:auto!important;max-height:none!important;overflow:visible!important;flex-direction:column!important}
+.ok-env .main-col{height:auto!important;overflow:visible!important;flex:none!important}
+.ok-env .player{flex:0 0 auto!important;aspect-ratio:16/9!important;height:auto!important}
+.ok-env .sidebar{width:100%!important;height:auto!important;overflow:visible!important;flex:none!important}
+.ok-env .ch-list{max-height:58vh;overflow-y:auto!important;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.ok-env .modal-backdrop,.ok-env .toasts{position:fixed!important}
+.ok-env .modal{max-height:85dvh}
 </style>
 </head>
 <body>
 <!-- TVBOX_DEFAULT_STATION_PATCH_START -->
-<!-- станция по умолчанию: 360TuneBox (NL) • выполняется до кода приложения -->
 <script>(function(){
 'use strict';
 var ST={url:"https://dash3.antik.sk/live/test_360_tunebox_medium_atk/playlist.m3u8",name:"360TuneBox",group:"Музыка",country:"NL"};
@@ -460,6 +442,71 @@ if(!/[#&]ch=[^&]+/.test(location.hash||'')){
 }
 })();</script>
 <!-- TVBOX_DEFAULT_STATION_PATCH_END -->
+
+<!-- TVBOX_SYNC_PATCH_START -->
+<script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"></script>
+<script>(function(){
+'use strict';
+var KEY='tv-box-v7',AT='tvbox-sync-at',FLAG='tvbox-cloud-restored',CHUNK=2000;
+var b=window.vkBridge||null;
+try{
+  if(new URLSearchParams(location.search).get('vk_client')==='ok'){
+    window.TVBOX_OK=true;document.documentElement.classList.add('ok-env');
+  }
+}catch(e){}
+function rawGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function pick(s){return{favs:s.favs||{},lastUrl:s.lastUrl||'',vol:typeof s.vol==='number'?s.vol:70,muted:!!s.muted,cat:s.cat||'all',country:s.country||'all'};}
+var lastProg='',pushing=false;
+function pushNow(){
+  if(!b)return;
+  var s;try{s=JSON.parse(rawGet(KEY)||'{}');}catch(e){return;}
+  var prog=JSON.stringify(pick(s));
+  if(prog===lastProg||pushing)return;
+  pushing=true;
+  var t=+(rawGet(AT)||Date.now()),json=JSON.stringify({t:t,s:pick(s)});
+  var n=Math.ceil(json.length/CHUNK),ops=[],i;
+  for(i=0;i<n;i++)ops.push(b.send('VKWebAppStorageSet',{key:'tvbox_s'+i,value:json.slice(i*CHUNK,(i+1)*CHUNK)}));
+  Promise.all(ops).then(function(){
+    return b.send('VKWebAppStorageSet',{key:'tvbox_n',value:String(n)});
+  }).then(function(){lastProg=prog;pushing=false;},function(){pushing=false;});
+}
+window.TVBoxSync={pushNow:pushNow};
+var orig=Storage.prototype.setItem,pushT=null;
+Storage.prototype.setItem=function(k,v){
+  orig.apply(this,arguments);
+  if(this===localStorage&&k===KEY){
+    orig.call(localStorage,AT,String(Date.now()));
+    clearTimeout(pushT);pushT=setTimeout(pushNow,3000);
+  }
+};
+if(!b)return;
+try{if(sessionStorage.getItem(FLAG))return;}catch(e){return;}
+function mark(){try{sessionStorage.setItem(FLAG,'1');}catch(e){}}
+b.send('VKWebAppInit').catch(function(){});
+b.send('VKWebAppStorageGet',{keys:['tvbox_n']}).then(function(r){
+  var n=parseInt(r&&r.keys&&r.keys[0]&&r.keys[0].value,10);
+  if(!n||n<1||n>50){mark();pushNow();return;}
+  var ks=[],i;for(i=0;i<n;i++)ks.push('tvbox_s'+i);
+  return b.send('VKWebAppStorageGet',{keys:ks}).then(function(r2){
+    var map={},json='';
+    (r2.keys||[]).forEach(function(k){map[k.key]=k.value;});
+    for(i=0;i<n;i++){if(!map['tvbox_s'+i]){mark();return;}json+=map['tvbox_s'+i];}
+    var data;try{data=JSON.parse(json);}catch(e){mark();return;}
+    var local={};try{local=JSON.parse(rawGet(KEY)||'{}');}catch(e){}
+    var localAt=+(rawGet(AT)||0);
+    mark();
+    if(data&&data.s&&data.t>localAt){
+      var merged=Object.assign({},local,data.s);
+      orig.call(localStorage,KEY,JSON.stringify(merged));
+      orig.call(localStorage,AT,String(data.t));
+      lastProg=JSON.stringify(pick(merged));
+      location.reload();
+    }else if(localAt>((data&&data.t)||0)){pushNow();}
+    else{lastProg=JSON.stringify(pick(local));}
+  });
+}).catch(function(){mark();});
+})();</script>
+<!-- TVBOX_SYNC_PATCH_END -->
 
 <div id="shell">
 
@@ -619,18 +666,14 @@ if(!/[#&]ch=[^&]+/.test(location.hash||'')){
         <input class="link-input" id="shareLink" readonly aria-label="Ссылка на канал">
         <button class="icon-btn press" id="shareCopy" title="Скопировать" aria-label="Скопировать ссылку"></button>
       </div>
-      <div class="share-grid">
-        <button class="share-item" id="shareNative" hidden><span class="s-badge native" id="shareNativeIcon"></span>Ещё…</button>
-        <button class="share-item" id="shareTg"><span class="s-badge tg" id="tgIcon"></span>Telegram</button>
-        <button class="share-item" id="shareVk"><span class="s-badge vk">VK</span>ВКонтакте</button>
-        <button class="share-item" id="shareWa"><span class="s-badge wa" id="waIcon"></span>WhatsApp</button>
-        <button class="share-item" id="shareX"><span class="s-badge x">X</span>X / Twitter</button>
+      <div class="share-grid" id="shareGrid">
+        <button class="share-item" id="shareBridge"><span class="s-badge vk" id="shareBridgeBadge">VK</span><span id="shareBridgeLabel">ВКонтакте</span></button>
       </div>
       <div class="share-actions">
         <button class="ios-row" id="shareCopyRow"><span class="tail" id="shareCopyRowIcon"></span><b>Скопировать ссылку</b></button>
         <button class="ios-row" id="shareOpen"><span class="tail" id="shareOpenIcon"></span><b>Открыть канал в новой вкладке</b></button>
       </div>
-      <p class="share-note">Ссылка ведёт на это приложение и сразу включает выбранный канал. Если канал ещё не проверен, приложение проверит его отдельно и включит, как только он ответит.</p>
+      <p class="share-note">Ссылка ведёт на это приложение и сразу включает выбранный канал. Поделитесь через ВКонтакте или скопируйте ссылку.</p>
       <button class="sheet-cancel press" id="shareCancel">Отмена</button>
     </div>
   </div>
@@ -643,9 +686,8 @@ if(!/[#&]ch=[^&]+/.test(location.hash||'')){
 (function(){
 'use strict';
 
-/* ================== ПК 1000×600 ================== */
 function isDesktopFit(){
-  return matchMedia('(min-width:941px)').matches && !document.fullscreenElement;
+  return matchMedia('(min-width:941px)').matches && !document.fullscreenElement && !window.TVBOX_OK;
 }
 function applyFrame(){
   var shell=document.getElementById('shell');
@@ -681,7 +723,6 @@ applyFrame();
 setTimeout(applyFrame,250);
 setTimeout(applyFrame,900);
 
-/* ================== ЦЕЛЬ И ИСТОЧНИКИ ================== */
 var TARGET=5000;
 var CONCURRENCY=20;
 var RETRY_CONCURRENCY=8;
@@ -843,11 +884,8 @@ var CINEMA=[
     {title:'Большой кролик',meta:'Анимационная комедия • CC-BY • без диалогов',url:GB+'BigBuckBunny.mp4',dur:596},
     {title:'Чарли Чаплин: «Лавка ростовщика»',meta:'Немая комедия • 1916 • общественное достояние',url:'https://archive.org/download/CC_1916_10_02_ThePawnshop/CC_1916_10_02_ThePawnshop_512kb.mp4',dur:1560}
   ]},
-  {id:'cinema-2',name:'КОМПАС',group:'Приключения',country:'Россия',countryCode:'RU',type:'vod',desc:'Приключенческий кинозал: «Синтел» (CC-BY) и короткие дорожные истории.',items:[
-    {title:'Синтел',meta:'Фэнтези-приключение • CC-BY',url:GB+'Sintel.mp4',dur:888},
-    {title:'Мы едем на Буллран',meta:'Дорожная короткометражка',url:GB+'WeAreGoingOnBullrun.mp4',dur:47},
-    {title:'Subaru Outback: улицы и бездорожье',meta:'Автоприключения',url:GB+'SubaruOutbackOnStreetAndDirt.mp4',dur:594},
-    {title:'Что можно купить за тысячу?',meta:'Автомобильное путешествие',url:GB+'WhatCarCanYouGetForAGrand.mp4',dur:567}
+  {id:'cinema-2',name:'КОМПАС',group:'Приключения',country:'Россия',countryCode:'RU',type:'vod',desc:'Приключенческий кинозал: «Синтел» (Blender Foundation, CC-BY).',items:[
+    {title:'Синтел',meta:'Фэнтези-приключение • CC-BY',url:GB+'Sintel.mp4',dur:888}
   ]},
   {id:'cinema-3',name:'ОРБИТА',group:'Фантастика',country:'Россия',countryCode:'RU',type:'vod',desc:'Фантастический кинозал: «Слёзы стали», «Сон слона» и «Синтел».',items:[
     {title:'Слёзы стали',meta:'Научная фантастика • CC-BY • англ.',url:GB+'TearsOfSteel.mp4',dur:734},
@@ -1243,7 +1281,6 @@ function ensureHls(){
   return hlsPromise;
 }
 
-/* ================== ЗАПИСЬ ЭФИРА СО ЗВУКОМ ================== */
 var rec={mr:null,chunks:[],stream:null,mime:'',t0:0,timer:null,wasMuted:false,active:false};
 function pickMime(){
   var c=[
@@ -1831,7 +1868,6 @@ function openShare(){
   var s=buildShare();
   $('shareSub').textContent=current.name+' • '+current.country;
   $('shareLink').value=s.url;
-  $('shareNative').hidden=!navigator.share;
   $('shareModal').hidden=false;
   $('shareClose').focus();
 }
@@ -1851,23 +1887,32 @@ $('shareLink').addEventListener('focus',function(e){e.target.select();});
 $('shareCopy').addEventListener('click',doCopy);
 $('shareCopyRow').addEventListener('click',doCopy);
 $('shareOpen').addEventListener('click',function(){if(current)intent(shareUrl(current));});
-$('shareNative').addEventListener('click',async function(){
-  var s=buildShare();
-  try{await navigator.share({title:'TV BOX — '+s.ch.name,text:s.text,url:s.url});}
-  catch(e){
-    if(e&&e.name==='AbortError')return;
-    var ok=await copyText(s.url);
-    toast(ok?'Ссылка скопирована':'Поделиться не удалось.',ok?'ok':'warn');
-  }
-});
-$('shareTg').addEventListener('click',function(){var s=buildShare();intent('https://t.me/share/url?url='+encodeURIComponent(s.url)+'&text='+encodeURIComponent(s.text));});
-$('shareVk').addEventListener('click',function(){var s=buildShare();intent('https://vk.com/share.php?url='+encodeURIComponent(s.url)+'&title='+encodeURIComponent(s.text));});
-$('shareWa').addEventListener('click',function(){var s=buildShare();intent('https://wa.me/?text='+encodeURIComponent(s.text+' '+s.url));});
-$('shareX').addEventListener('click',function(){var s=buildShare();intent('https://twitter.com/intent/tweet?text='+encodeURIComponent(s.text)+'&url='+encodeURIComponent(s.url));});
 
 addEventListener('offline',function(){toast('Нет интернета. Поиск и эфиры временно недоступны.','bad',6000);});
 addEventListener('online',function(){toast('Сеть восстановлена.','ok');startScan();if(started&&current)tune(current);});
-addEventListener('pagehide',function(){if(rec.active)stopRec();});
+
+/* остановка звука при сворачивании/закрытии (VKWebAppViewHide и страховка) */
+var pausedByHide=false,wasPlayingBeforeHide=false;
+function recActive(){var r=$('recBtn');return r&&r.classList.contains('recording');}
+function hideApp(){
+  if(recActive()){var t=$('tRecBtn')||$('recBtn');if(t)t.click();}
+  wasPlayingBeforeHide=!video.paused;
+  if(wasPlayingBeforeHide){try{video.pause();}catch(e){}}
+  pausedByHide=true;
+  if(window.TVBoxSync)window.TVBoxSync.pushNow();
+}
+function restoreApp(){
+  if(!pausedByHide)return;pausedByHide=false;
+  if(wasPlayingBeforeHide){video.play().catch(function(){$('gesture').hidden=false;});}
+}
+if(window.vkBridge&&window.vkBridge.subscribe){window.vkBridge.subscribe(function(e){
+  var t=e&&e.detail&&e.detail.type;
+  if(t==='VKWebAppViewHide')hideApp();
+  else if(t==='VKWebAppViewRestore')restoreApp();
+});}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')hideApp();else restoreApp();});
+addEventListener('pagehide',hideApp);
+if(window.TVBOX_OK){addEventListener('blur',hideApp);addEventListener('focus',restoreApp);}
 
 function syncSearchClear(){
   var v=$('search').value;
@@ -1902,12 +1947,24 @@ $('shareCopy').innerHTML=icon('copy',16);
 $('shareClose').innerHTML=icon('close',14);
 $('shareCopyRowIcon').innerHTML=icon('copy',17);
 $('shareOpenIcon').innerHTML=icon('external',17);
-$('shareNativeIcon').innerHTML=icon('share',22);
-$('tgIcon').innerHTML=icon('send',22);
-$('waIcon').innerHTML=icon('chat',22);
 $('tPrevBtn').innerHTML=icon('prev');
 $('tNextBtn').innerHTML=icon('next');
 $('tMuteBtn').innerHTML=icon('vol');
+
+/* шеринг только через VK Bridge */
+(function(){
+  var sb=$('shareBridge'),sbb=$('shareBridgeBadge'),sbl=$('shareBridgeLabel'),sg=$('shareGrid');
+  if(window.vkBridge&&sb){
+    if(window.TVBOX_OK){sbb.className='s-badge ok';sbb.textContent='OK';sbl.textContent='Одноклассники';}
+    sb.addEventListener('click',function(){
+      if(!current)return;
+      window.vkBridge.send('VKWebAppShare',{link:shareUrl(current)}).catch(function(){doCopy();});
+    });
+  }else if(sg){sg.hidden=true;}
+  var sn=document.querySelector('.share-note');
+  if(sn&&window.TVBOX_OK)sn.textContent='Ссылка ведёт на это приложение и сразу включает выбранный канал. Поделитесь через Одноклассники или скопируйте ссылку.';
+})();
+
 syncPlay();syncMute();syncRecUI();syncFavButtons();
 $('bootBtn').addEventListener('click',function(){tune(current||channels[0],true);});
 $('gestureBtn').addEventListener('click',function(){video.play().then(function(){$('gesture').hidden=true;}).catch(function(){toast('Браузер не дал запустить видео.','bad');});});
@@ -1944,60 +2001,87 @@ applyFrame();
 renderAll();ensureHls();
 var dl=readHash();if(dl)resolveDeepLink(dl);
 startScan();
+
+/* ОК web: подстраиваем высоту iframe под контент */
+(function(){
+  var b=window.vkBridge;
+  function isWeb(){try{return (new URLSearchParams(location.search).get('vk_platform')||'').indexOf('web')>=0;}catch(e){return false;}}
+  if(window.TVBOX_OK&&b&&isWeb()){
+    var shell=$('shell'),rT=null,lastH=0;
+    function fit(){clearTimeout(rT);rT=setTimeout(function(){
+      var h=Math.max(500,Math.min(10000,Math.ceil(shell.getBoundingClientRect().height)+24));
+      if(Math.abs(h-lastH)<8)return;lastH=h;
+      b.send('VKWebAppResizeWindow',{width:1000,height:h}).catch(function(){});
+    },300);}
+    if(window.ResizeObserver)new ResizeObserver(fit).observe(shell);
+    addEventListener('resize',fit);fit();
+  }
+})();
 })();
 </script>
+
 <!-- TVBOX_VK_ADS_PATCH_START -->
-<!-- provider: vk.com • format: interstitial • interval: 15m • cooldown: 900s • sound: не глушит эфир -->
-<script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"></script>
-<script>(function adManagerRuntime(CONFIG){
-  'use strict';
-  var state={ready:false,showing:false,lastAdAt:0,timer:null,initDone:false};
-  function log(){if(CONFIG.debug&&window.console&&console.log){try{console.log.apply(console,['[TVBOX-VK-ADS]'].concat(Array.prototype.slice.call(arguments)));}catch(e){}}}
-  function getBridge(){return window.vkBridge||null;}
-  function debugToast(msg){if(!CONFIG.debug)return;var el=document.getElementById('tvbox-vk-ads-debug');if(!el){el=document.createElement('div');el.id='tvbox-vk-ads-debug';el.style.cssText='position:fixed;left:16px;bottom:16px;z-index:2147483647;background:#151A22;color:#EDF1F7;border:1px solid #3A475D;border-left:3px solid #0077FF;border-radius:9px;padding:10px 14px;font:600 12px/1.5 system-ui,sans-serif;max-width:340px;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:opacity .25s';document.body.appendChild(el);}el.textContent=msg;el.style.opacity='1';clearTimeout(el._t);el._t=setTimeout(function(){el.style.opacity='0';},2800);}
-  function withTimeout(p,ms){return new Promise(function(res,rej){var done=false;var t=setTimeout(function(){if(!done){done=true;rej(new Error('timeout'));}},ms);Promise.resolve(p).then(function(v){if(!done){done=true;clearTimeout(t);res(v);}},function(e){if(!done){done=true;clearTimeout(t);rej(e);}});});}
-  function showAd(reason){
-    if(state.showing){log('skip: showing',reason);return Promise.resolve(false);}
-    var now=Date.now();
-    if(CONFIG.cooldownMs>0&&now-state.lastAdAt<CONFIG.cooldownMs){log('skip: cooldown',reason);if(CONFIG.debug)debugToast('Реклама пропущена (пауза): '+reason);return Promise.resolve(false);}
-    var b=getBridge();
-    if(!state.ready||!b){log('skip: not ready',reason);if(CONFIG.debug)debugToast('VK Bridge не готов — показ пропущен: '+reason);return Promise.resolve(false);}
-    state.showing=true;state.lastAdAt=now;
-    log('interstitial',reason);if(CONFIG.debug)debugToast('Показ interstitial: '+reason);
-    return withTimeout(b.send('VKWebAppShowNativeAds',{ad_format:'interstitial'}),25000)
-      .then(function(data){log('result',data);if(CONFIG.debug)debugToast('Реклама завершена: '+reason);return true;})
-      .catch(function(e){log('error',e);if(CONFIG.debug)debugToast('Реклама не показана ('+reason+'): '+(e&&e.message?e.message:'error'));return false;})
-      .finally(function(){state.showing=false;});
-  }
-  function scheduleTimer(){if(state.timer)clearInterval(state.timer);if(CONFIG.intervalMs>0){state.timer=setInterval(function(){if(document.visibilityState==='visible')showAd('timer');},CONFIG.intervalMs);}}
-  function onVisibility(){if(document.visibilityState==='hidden'){if(CONFIG.onLeave)showAd('leave');}else{if(CONFIG.onReturn)showAd('return');}}
-  function init(){
-    if(state.initDone)return;state.initDone=true;
-    scheduleTimer();
-    document.addEventListener('visibilitychange',onVisibility);
-    window.addEventListener('pagehide',function(){if(CONFIG.onLeave)showAd('pagehide');});
-    window.addEventListener('pageshow',function(e){if(e&&e.persisted&&CONFIG.onReturn)showAd('pageshow');});
-    var b=getBridge();
-    if(!b){log('bridge missing');if(CONFIG.debug)debugToast('VK Bridge не загружен');return;}
-    withTimeout(b.send('VKWebAppInit'),6000)
-      .then(function(d){state.ready=true;log('VK ready',d);if(CONFIG.debug)debugToast('VK Bridge готов');if(CONFIG.onLaunch)showAd('launch');})
-      .catch(function(e){state.ready=false;log('VK init failed',e);if(CONFIG.debug)debugToast('Приложение вне VK — реальный показ рекламы недоступен');});
-  }
-  try{window.TVBoxVKAds={show:showAd,state:state,config:CONFIG};}catch(e){}
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-})({version:'1.1.0',provider:'vk',adFormat:'interstitial',appId:'',intervalMs:900000,cooldownMs:900000,onLeave:true,onReturn:true,onLaunch:false,debug:false,cdn:'https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js'});</script>
+<!-- provider: vk/ok • interstitial только во время загрузки канала • не ранее 3 мин после запуска • cooldown 15 мин -->
+<script>(function(CONFIG){
+'use strict';
+var state={ready:false,showing:false,lastAdAt:0,engaged:false,t0:Date.now()};
+var v=document.getElementById('video');
+if(v)v.addEventListener('playing',function(){state.engaged=true;},{once:true});
+function eligible(){
+  var now=Date.now();
+  if(!state.engaged||state.showing)return false;
+  if(now-state.t0<CONFIG.firstAdDelayMs)return false;
+  if(now-state.lastAdAt<CONFIG.cooldownMs)return false;
+  if(document.visibilityState!=='visible')return false;
+  var r=document.getElementById('recBtn');
+  if(r&&r.classList.contains('recording'))return false;
+  return true;
+}
+function showAd(){
+  if(!eligible())return Promise.resolve(false);
+  var b=window.vkBridge;
+  if(!state.ready||!b)return Promise.resolve(false);
+  state.showing=true;state.lastAdAt=Date.now();
+  var wasPlaying=v&&!v.paused;
+  if(wasPlaying){try{v.pause();}catch(e){}}
+  var done=false;
+  var to=setTimeout(function(){if(!done){done=true;state.showing=false;if(wasPlaying&&v)v.play().catch(function(){});}},25000);
+  return b.send('VKWebAppShowNativeAds',{ad_format:'interstitial'})
+    .catch(function(){return null;})
+    .then(function(d){
+      if(!done){done=true;clearTimeout(to);state.showing=false;if(wasPlaying&&v)v.play().catch(function(){});}
+      return !!d;
+    });
+}
+var loading=document.getElementById('loading'),adT=null;
+if(loading&&window.MutationObserver){
+  new MutationObserver(function(){
+    if(loading.hidden)return;
+    clearTimeout(adT);
+    adT=setTimeout(function(){if(!loading.hidden)showAd();},500);
+  }).observe(loading,{attributes:true,attributeFilter:['hidden']});
+}
+function init(){
+  var b=window.vkBridge;if(!b)return;
+  if(window.TVBoxSync){state.ready=true;return;}
+  b.send('VKWebAppInit').then(function(){state.ready=true;},function(){state.ready=false;});
+}
+window.TVBoxVKAds={show:showAd,state:state,config:CONFIG};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})({firstAdDelayMs:180000,cooldownMs:900000});</script>
 <!-- TVBOX_VK_ADS_PATCH_END -->
+
 <!-- TVBOX_SOFT_CONTROLS_PATCH_START -->
 <style>
 #player .controls{display:none!important}
 #player:fullscreen .controls{display:flex!important}
 #player:-webkit-full-screen .controls{display:flex!important}
-.transport{display:flex!important;align-items:center;justify-content:flex-end;align-self:flex-end;width:auto;max-width:100%;flex:none;gap:8px;padding:5px 8px;background:rgba(28,28,30,.5);border:.5px solid rgba(255,255,255,.05);border-radius:13px;box-shadow:none;opacity:.85;transition:opacity .2s ease}
+.transport{display:flex!important;align-items:center;justify-content:flex-end;align-self:flex-end;width:auto;max-width:100%;flex:none;gap:8px;padding:5px 8px;background:rgba(0,0,0,.5);border:.5px solid rgba(255,255,255,.05);border-radius:13px;box-shadow:none;opacity:.85;transition:opacity .2s ease}
 .transport:hover,.transport:focus-within{opacity:1}
 .transport .tr-left{flex:0 0 auto;min-width:0;gap:7px}
 .transport .tr-right{gap:6px}
-.transport .ctrl-btn{width:30px;height:30px;background:rgba(120,120,128,.14);border:.5px solid rgba(255,255,255,.05);box-shadow:none;color:rgba(235,235,245,.6);transition:background .15s ease,color .15s ease,border-color .15s ease,transform .1s ease}
-.transport .ctrl-btn:hover{transform:none;background:rgba(120,120,128,.26);color:rgba(235,235,245,.9);border-color:rgba(255,255,255,.08);box-shadow:none}
+.transport .ctrl-btn{width:30px;height:30px;background:#000;border:.5px solid rgba(255,255,255,.08);box-shadow:none;color:rgba(235,235,245,.6);transition:background .15s ease,color .15s ease,border-color .15s ease,transform .1s ease}
+.transport .ctrl-btn:hover{transform:none;background:#000;color:rgba(235,235,245,.9);border-color:rgba(0,119,255,.35);box-shadow:none}
 .transport .ctrl-btn:active{transform:scale(.95)}
 .transport .ctrl-btn svg{width:14px;height:14px}
 .transport .ctrl-btn.playing,.transport .ctrl-btn.active,.transport .ctrl-btn.recording{background:rgba(0,119,255,.12);color:rgba(0,119,255,.85);border-color:rgba(0,119,255,.18);box-shadow:none}
@@ -2008,11 +2092,16 @@ startScan();
 .transport .vol-range::-moz-range-thumb{width:7px;height:7px;border:2px solid rgba(0,119,255,.55);background:#E5E5EA;box-shadow:none}
 .transport .vol-range::-moz-range-track{height:3px;background:rgba(255,255,255,.10)}
 .transport .vol-range::-moz-range-progress{height:3px;background:rgba(0,119,255,.55)}
+@media(max-width:940px){
+.transport{align-self:stretch;width:100%;max-width:100%;justify-content:space-between;opacity:1;padding-bottom:calc(5px + env(safe-area-inset-bottom))}
+.transport .tr-left{flex:1 1 auto;min-width:0}
+.transport .vol-range{flex:1 1 auto;width:auto;min-width:40px;max-width:none}
+.transport .tr-right{flex:none}
+}
 @media(max-width:640px){
-.transport{gap:6px;padding:4px 6px}
+.transport{gap:6px;padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
 .transport .ctrl-btn{width:28px;height:28px}
 .transport .ctrl-btn svg{width:13px;height:13px}
-.transport .vol-range{width:56px}
 .transport .tr-left{gap:5px}
 .transport .tr-right{gap:4px}
 }
@@ -2028,13 +2117,22 @@ if(mc&&tr&&pl){
     b.id='tFsBtn';b.className='ctrl-btn press';b.title='Полный экран (F)';b.setAttribute('aria-label','Полный экран');
     var fs=document.getElementById('fsBtn');b.innerHTML=fs?fs.innerHTML:'';
     b.addEventListener('click',function(){var t=document.getElementById('topFs');if(t)t.click();});
-    var r=tr.querySelector('.tr-right');(r||tr).appendChild(b);
     document.addEventListener('fullscreenchange',function(){b.classList.toggle('active',!!document.fullscreenElement);});
   }
+  var mq=matchMedia('(max-width:940px)');
+  function place(){
+    var f=document.getElementById('tFsBtn');if(!f)return;
+    var left=tr.querySelector('.tr-left'),right=tr.querySelector('.tr-right');
+    if(mq.matches){if(left&&f.parentNode!==left)left.insertBefore(f,left.firstChild);}
+    else{if(right&&f.parentNode!==right)right.appendChild(f);}
+  }
+  if(mq.addEventListener)mq.addEventListener('change',place);else if(mq.addListener)mq.addListener(place);
+  place();
 }
 })();
 </script>
 <!-- TVBOX_SOFT_CONTROLS_PATCH_END -->
+
 <!-- TVBOX_MERGED_BAR_PATCH_START -->
 <style>
 @media(min-width:941px){
